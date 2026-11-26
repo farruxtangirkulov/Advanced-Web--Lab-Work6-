@@ -43,3 +43,7 @@ Note: with K = 24 my own grade on the board is **Fail** (24 is below T = 40) —
 
 - VS Code: right-click `index.html` → **Open with Live Server**, or
 - Python: `python3 -m http.server 8000` in this folder, then open `http://localhost:8000/index.html`
+
+## The bug that took me longest
+
+The bug that cost me the most time was a submit handler that seemed to ignore `preventDefault()`, because I had attached the listener to the submit button instead of to the `<form>` element. I only found it after putting `console.log("submit fired")` on the first line of the handler and seeing nothing appear in the console when I clicked the button. With one more hour I would add a live search box above the marks table that filters the rows by student name while you type.
