@@ -140,6 +140,7 @@ function initRegisterPage() {
     }
   });
 
+  /* R2 + R5: validate on submit, then confirm and redirect */
   form.addEventListener('submit', (event) => {
     event.preventDefault();
 
@@ -152,6 +153,13 @@ function initRegisterPage() {
       }
     });
     renderErrors(errors);
+
+    if (errors.length === 0) {
+      const studentName = nameInput.value.trim();
+      if (window.confirm('Register ' + studentName + '?')) {
+        window.location.href = 'board.html?name=' + encodeURIComponent(studentName);
+      }
+    }
   });
 }
 
