@@ -165,8 +165,117 @@ function initRegisterPage() {
 
 /* ---------------- Page 2: marks board ---------------- */
 
+/* R9: grade boundaries — Distinction >= 75, Pass >= T, otherwise Fail */
+function grade(marks) {
+  if (marks >= DISTINCTION_MARK) {
+    return 'Distinction';
+  }
+  if (marks >= PASS_MARK) {
+    return 'Pass';
+  }
+  return 'Fail';
+}
+
 function initBoardPage() {
-  /* implemented in a later commit */
+  const welcomeTitle = document.getElementById('welcomeTitle');
+  const loadedAt = document.getElementById('loadedAt');
+  const loadMessage = document.getElementById('loadMessage');
+  const tableBody = document.getElementById('marksBody');
+  const sortSelect = document.getElementById('sortSelect');
+  const backBtn = document.getElementById('backBtn');
+
+  /* R6: greet the student from the URL and show the load time */
+  const visitorName = new URLSearchParams(window.location.search).get('name');
+  if (visitorName !== null && visitorName !== '') {
+    welcomeTitle.textContent = 'Welcome, ' + visitorName;
+  } else {
+    welcomeTitle.textContent = 'Welcome, student';
+  }
+  loadedAt.textContent = 'Loaded at ' + new Date().toLocaleString();
+
+  let students = [];
+
+  function clearElement(element) {
+    while (element.firstChild) {
+      element.removeChild(element.firstChild);
+    }
+  }
+
+  /* R9: one <tr> per student, built with createElement + textContent */
+  function renderRows(list) {
+    clearElement(tableBody);
+    list.forEach((student) => {
+      const row = document.createElement('tr');
+      if (student.name === visitorName) {
+        row.classList.add('self-row');
+      }
+
+      const nameCell = document.createElement('td');
+      nameCell.textContent = student.name;
+
+      const marksCell = document.createElement('td');
+      marksCell.textContent = String(student.marks);
+
+      const gradeCell = document.createElement('td');
+      const gradeText = grade(student.marks);
+      gradeCell.textContent = gradeText;
+      if (gradeText === 'Distinction') {
+        gradeCell.classList.add('grade-distinction');
+      } else if (gradeText === 'Pass') {
+        gradeCell.classList.add('grade-pass');
+      } else {
+        gradeCell.classList.add('grade-fail');
+      }
+
+      const cityCell = document.createElement('td');
+      cityCell.textContent = student.city;
+
+      row.appendChild(nameCell);
+      row.appendChild(marksCell);
+      row.appendChild(gradeCell);
+      row.appendChild(cityCell);
+      tableBody.appendChild(row);
+    });
+  }
+
+  /* R10: always sort a copy, never the original array */
+  function sortedCopy() {
+    const copy = [...students];
+    if (sortSelect.value === 'marks') {
+      copy.sort((a, b) => b.marks - a.marks);
+    } else {
+      copy.sort((a, b) => a.name.localeCompare(b.name));
+    }
+    return copy;
+  }
+
+  /* R7: fetch with async/await, res.ok check and try/catch */
+  async function loadStudents() {
+    try {
+      const res = await fetch('students.json');
+      if (!res.ok) {
+        throw new Error('HTTP ' + res.status);
+      }
+      students = await res.json();
+      renderRows(sortedCopy());
+    } catch (error) {
+      loadMessage.hidden = false;
+      loadMessage.textContent =
+        'Could not load students.json (' + error.message + '). ' +
+        'Serve the folder over HTTP (Live Server or "python3 -m http.server") and reload.';
+    }
+  }
+
+  sortSelect.addEventListener('change', () => {
+    renderRows(sortedCopy());
+  });
+
+  /* R10: back button */
+  backBtn.addEventListener('click', () => {
+    window.history.back();
+  });
+
+  loadStudents();
 }
 
 /* ---------------- start-up: run the right page ---------------- */
