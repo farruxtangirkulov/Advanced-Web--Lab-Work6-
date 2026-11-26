@@ -96,6 +96,10 @@ function setFieldState(input, message) {
 function initRegisterPage() {
   const form = document.getElementById('regForm');
   const errorList = document.getElementById('errorList');
+  const nameInput = document.getElementById('fullName');
+  const charsLeft = document.getElementById('charsLeft');
+  const citySelect = document.getElementById('city');
+  const cityChoice = document.getElementById('cityChoice');
   const fieldInputs = Array.from(form.querySelectorAll('input, select'));
 
   /* R2: errors go into the <ul> with createElement + textContent */
@@ -107,6 +111,34 @@ function initRegisterPage() {
       errorList.appendChild(item);
     });
   }
+
+  /* R3: mark invalid fields with the red .invalid class on blur */
+  fieldInputs.forEach((input) => {
+    input.addEventListener('blur', () => {
+      setFieldState(input, getFieldError(input));
+    });
+  });
+
+  /* R3: "N characters left" counter while typing the name */
+  nameInput.addEventListener('keyup', () => {
+    const left = NAME_MAX_LENGTH - nameInput.value.length;
+    if (left < 0) {
+      charsLeft.textContent = -left + ' characters over the ' + NAME_MAX_LENGTH + '-character limit';
+    } else if (left === 1) {
+      charsLeft.textContent = '1 character left';
+    } else {
+      charsLeft.textContent = left + ' characters left';
+    }
+  });
+
+  /* R4: live "You chose ..." feedback for the city dropdown */
+  citySelect.addEventListener('change', () => {
+    if (citySelect.value === '') {
+      cityChoice.textContent = '';
+    } else {
+      cityChoice.textContent = 'You chose ' + citySelect.value;
+    }
+  });
 
   form.addEventListener('submit', (event) => {
     event.preventDefault();
