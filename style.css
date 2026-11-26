@@ -1,0 +1,294 @@
+/* ============================================================
+   My Student Portal — CSIT248 · Web Technologies · Module IV
+   Author: Tangirkulov Farrux (A85204925010)
+   Accent colour C = teal (surname "Tangirkulov" starts with T)
+   ============================================================ */
+
+:root {
+  --accent: teal;
+  --accent-dark: #005e5e;
+  --danger: red;
+  --ok: #1e7d3e;
+  --text: #22313f;
+  --muted: #64748b;
+  --border: #d7dee5;
+  --page-bg: #eef3f5;
+  --card-bg: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: var(--page-bg);
+  color: var(--text);
+  line-height: 1.5;
+}
+
+/* ---------- header / footer ---------- */
+
+.site-header {
+  text-align: center;
+  padding: 28px 16px 10px;
+}
+
+.site-header h1 {
+  margin: 0;
+  color: var(--accent-dark);
+  font-size: 1.9rem;
+  letter-spacing: 0.5px;
+}
+
+.tagline {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.site-footer {
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.8rem;
+  padding: 18px 16px 26px;
+}
+
+/* ---------- card layout ---------- */
+
+.card {
+  background: var(--card-bg);
+  max-width: 560px;
+  margin: 14px auto 26px;
+  padding: 26px 28px 30px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: 0 8px 22px rgba(15, 45, 60, 0.08);
+}
+
+.card--wide {
+  max-width: 900px;
+}
+
+.card h2 {
+  margin: 0 0 14px;
+  font-size: 1.25rem;
+}
+
+/* ---------- registration form ---------- */
+
+.form-row {
+  margin-bottom: 16px;
+}
+
+.form-row label {
+  display: block;
+  font-weight: 600;
+  font-size: 0.9rem;
+  margin-bottom: 5px;
+}
+
+input,
+select {
+  width: 100%;
+  padding: 10px 12px;
+  font: inherit;
+  color: inherit;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+input:focus,
+select:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+/* R3: red border class applied on blur to invalid fields */
+input.invalid,
+select.invalid {
+  border: 2px solid var(--danger);
+  background: #fff5f5;
+}
+
+.hint {
+  min-height: 1.2em;
+  margin: 5px 0 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+/* R2: validation errors listed in a <ul> */
+.error-list {
+  margin: 0 0 18px;
+  padding: 10px 10px 10px 30px;
+  border: 1px solid #f2b8b5;
+  border-radius: 8px;
+  background: #fff5f5;
+  color: #b3261e;
+  font-size: 0.9rem;
+}
+
+.error-list:empty {
+  display: none;
+}
+
+/* ---------- buttons ---------- */
+
+.btn {
+  padding: 11px 22px;
+  font: inherit;
+  font-weight: 600;
+  color: #fff;
+  background: var(--accent);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background: var(--accent-dark);
+}
+
+.btn--ghost {
+  color: var(--accent-dark);
+  background: #fff;
+  border: 1px solid var(--accent);
+}
+
+.btn--ghost:hover {
+  background: #e6f4f4;
+}
+
+/* ---------- marks board ---------- */
+
+.welcome h2 {
+  margin: 0;
+  color: var(--accent-dark);
+}
+
+.message {
+  margin: 14px 0;
+  padding: 12px 14px;
+  border: 1px solid #f2b8b5;
+  border-radius: 8px;
+  background: #fff5f5;
+  color: #b3261e;
+  font-size: 0.92rem;
+}
+
+.message[hidden] {
+  display: none;
+}
+
+.board-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 18px 0 14px;
+}
+
+.board-controls label {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.board-controls select {
+  width: auto;
+  min-width: 180px;
+}
+
+/* table stays readable at mobile width: it wraps in a scrollable area */
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  min-width: 520px;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 10px 12px;
+  text-align: left;
+}
+
+thead th {
+  background: var(--accent);
+  color: #fff;
+  font-size: 0.9rem;
+  letter-spacing: 0.3px;
+}
+
+tbody td {
+  border-bottom: 1px solid var(--border);
+}
+
+tbody tr:nth-child(even) {
+  background: #f6faf9;
+}
+
+/* highlight the row of the student who registered */
+tbody tr.self-row {
+  background: rgba(0, 128, 128, 0.12);
+  font-weight: 600;
+}
+
+.grade-fail {
+  color: var(--danger);
+  font-weight: 700;
+}
+
+.grade-pass {
+  color: var(--ok);
+  font-weight: 600;
+}
+
+.grade-distinction {
+  color: var(--accent-dark);
+  font-weight: 700;
+}
+
+table caption {
+  caption-side: bottom;
+  padding-top: 10px;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+/* ---------- small screens ---------- */
+
+@media (max-width: 520px) {
+  .site-header h1 {
+    font-size: 1.45rem;
+  }
+
+  .card {
+    margin: 10px 12px 20px;
+    padding: 18px 14px 22px;
+  }
+
+  th,
+  td {
+    padding: 8px;
+    font-size: 0.9rem;
+  }
+
+  .board-controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .board-controls select {
+    width: 100%;
+  }
+
+  .btn {
+    width: 100%;
+  }
+}
