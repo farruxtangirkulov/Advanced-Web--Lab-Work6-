@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Student Portal — Register</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body data-page="register">
+
+  <header class="site-header">
+    <h1>My Student Portal</h1>
+    <p class="tagline">CSIT248 · Web Technologies · Module IV</p>
+  </header>
+
+  <main class="card">
+    <h2>Create your student account</h2>
+
+    <!-- R2: validation errors are listed here -->
+    <ul id="errorList" class="error-list" aria-live="polite"></ul>
+
+    <!-- R1: novalidate, every field has a label, id and name -->
+    <form id="regForm" novalidate>
+      <div class="form-row">
+        <label for="fullName">Full name</label>
+        <input type="text" id="fullName" name="fullName" placeholder="e.g. Farrux Tangirkulov" autocomplete="name">
+        <p id="charsLeft" class="hint" aria-live="polite"></p>
+      </div>
+
+      <div class="form-row">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" placeholder="e.g. farrux@example.com" autocomplete="email">
+      </div>
+
+      <div class="form-row">
+        <label for="phone">Phone (9 digits)</label>
+        <input type="tel" id="phone" name="phone" placeholder="e.g. 901234567" inputmode="numeric" autocomplete="tel">
+      </div>
+
+      <div class="form-row">
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" placeholder="at least 6 characters" autocomplete="new-password">
+      </div>
+
+      <div class="form-row">
+        <label for="confirmPassword">Confirm password</label>
+        <input type="password" id="confirmPassword" name="confirmPassword" placeholder="repeat the same password" autocomplete="new-password">
+      </div>
+
+      <div class="form-row">
+        <label for="city">City</label>
+        <select id="city" name="city">
+          <option value="">Choose a city…</option>
+          <option value="Tashkent">Tashkent</option>
+          <option value="Samarkand">Samarkand</option>
+          <option value="Bukhara">Bukhara</option>
+          <option value="Andijan">Andijan</option>
+          <option value="Nukus">Nukus</option>
+        </select>
+        <p id="cityChoice" class="hint" aria-live="polite"></p>
+      </div>
+
+      <button type="submit" class="btn">Register</button>
+    </form>
+  </main>
+
+  <footer class="site-footer">Tangirkulov Farrux · A85204925010</footer>
+
+</body>
+</html>

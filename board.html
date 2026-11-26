@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Student Portal — Marks Board</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body data-page="board">
+
+  <header class="site-header">
+    <h1>My Student Portal</h1>
+    <p class="tagline">CSIT248 · Web Technologies · Module IV</p>
+  </header>
+
+  <main class="card card--wide">
+    <section class="welcome">
+      <!-- R6: filled from the URL on load -->
+      <h2 id="welcomeTitle">Welcome!</h2>
+      <p id="loadedAt" class="hint" aria-live="polite"></p>
+    </section>
+
+    <!-- R7: shown only if students.json cannot be loaded -->
+    <p id="loadMessage" class="message" hidden></p>
+
+    <section class="board-controls">
+      <label for="sortSelect">Sort students by</label>
+      <!-- R10: sort by name A→Z or marks high→low -->
+      <select id="sortSelect">
+        <option value="name">Name A → Z</option>
+        <option value="marks">Marks: high → low</option>
+      </select>
+      <button type="button" id="backBtn" class="btn btn--ghost">← Back</button>
+    </section>
+
+    <div class="table-wrap">
+      <table id="marksTable">
+        <caption>Module IV marks — grade limits: Distinction ≥ 75, Pass ≥ 40</caption>
+        <thead>
+          <tr>
+            <th scope="col">Student</th>
+            <th scope="col">Marks</th>
+            <th scope="col">Grade</th>
+            <th scope="col">City</th>
+          </tr>
+        </thead>
+        <!-- R9: one row per student, built with createElement -->
+        <tbody id="marksBody"></tbody>
+      </table>
+    </div>
+  </main>
+
+  <footer class="site-footer">Tangirkulov Farrux · A85204925010</footer>
+
+</body>
+</html>
